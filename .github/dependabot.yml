@@ -2,21 +2,53 @@
 version: 2
 
 updates:
-  # Monitor Bun dependencies
+  # Bun dependencies
   - package-ecosystem: "bun"
     directory: "/"
+
     schedule:
       interval: "weekly"
       day: "monday"
       time: "09:00"
       timezone: "Asia/Kolkata"
-    open-pull-requests-limit: 5
 
-  # Monitor GitHub Actions
+    open-pull-requests-limit: 10
+
+    labels:
+      - "dependencies"
+      - "bun"
+
+    reviewers:
+      - "imSudhirK"
+
+    assignees:
+      - "imSudhirK"
+
+    groups:
+      non-breaking-updates:
+        update-types:
+          - "minor"
+          - "patch"
+
+      major-updates:
+        update-types:
+          - "major"
+
+    ignore:
+      - dependency-name: "fastify"
+        update-types:
+          - "version-update:semver-major"
+
+    cooldown:
+      default-days: 7
+
+  # GitHub Actions dependencies
   - package-ecosystem: "github-actions"
     directory: "/"
+
     schedule:
       interval: "weekly"
-      day: "monday"
-      time: "09:00"
-      timezone: "Asia/Kolkata"
+
+    labels:
+      - "dependencies"
+      - "github-actions"
