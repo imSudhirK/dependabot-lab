@@ -52,3 +52,33 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+  
+
+  # Docker image dependencies
+  - package-ecosystem: "docker"
+    directory: "/"
+
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+
+    labels:
+      - "dependencies"
+      - "docker"
+
+  # Terraform provider and module dependencies
+  - package-ecosystem: "terraform"
+    directory: "/infra"
+
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+
+    labels:
+      - "dependencies"
+      - "terraform"
+

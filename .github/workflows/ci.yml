@@ -33,3 +33,19 @@ jobs:
 
       - name: Build application
         run: bun run build
+
+      - name: Build Docker image
+        run: docker build -t dependabot-lab .
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform format check
+        run: terraform fmt -check -recursive ./infra
+
+      - name: Terraform initialize
+        run: terraform -chdir=infra init -backend=false
+
+      - name: Terraform validate
+        run: terraform -chdir=infra validate
+
